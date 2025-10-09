@@ -26,6 +26,22 @@ create S3 bucket
 what is s3 - 
 create objects under here - embeddings, logs, mlflow, models, processed docs, raw docs
 
+raw_docs - apple_10k.txt
+          - tesla_10k.txt
+
+processed docs -apple_10k and tesla_10k (all the chuncked data) 
+          - reranker_data -> train.jsol and val.jsonl
+
+models
+logs
+mlflow
+
+s3://ecomm-forecast-690695877389-us-east-1/embeddings/finance-rag-embedder-train/output/model.tar.gz
+
+
+
+
+
 IAM
 what is IAM 
 
