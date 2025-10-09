@@ -70,6 +70,15 @@ s3 -> dataflow -> lambda files here
 
 push image to ecr
 
+docker file -> docker build -> docker image -> uses docker tag and names image -> docker push -> uploads images to ecr -> lambda takes image from here and code and files from s3 -> proccsessed files. 
+
+docker image = python runtime
+app.py - ingestion/ chunking logic
+entry point
+handler - has python env on which lambda will run 
+
+# step 3 - 
+
 
 
 
