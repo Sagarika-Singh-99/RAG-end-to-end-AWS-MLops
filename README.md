@@ -78,6 +78,34 @@ entry point
 handler - has python env on which lambda will run 
 
 # step 3 - 
+allow ec2 to read from txt from processed docs + faiss + pull image from docker 
+
+3.1 - IAM role - EF-ec2 train role
+attached 3 policies here - rags3inline, ec2inline, cloudwatch 
+
+this role - reads chunked files, save embeddings (FAISS), find files, cloudwatch, runs container files via docker to read chuncked files, generate embeddings. 
+
+
+- create ec2 security group
+- sc2 -> security group -> SSH and my IP
+- tag your SG here
+
+- lanuch ec2
+- AMI (amazon machine image)
+- amazon linux 2023 k...
+- t3.micro
+- download key pair + .pem
+
+- build docker image for embedder
+- set up ECR
+- private repo -> lambda chunker image, ec2 embedder + faisaa, with AES - 256 - free and simple (both mutable, scan to push enabled and aes-256)
+
+- ssh into ec2 -> install docker and aws cli -> build image 
+
+
+
+
+  
 
 
 
