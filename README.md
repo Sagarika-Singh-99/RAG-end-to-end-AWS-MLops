@@ -47,8 +47,50 @@ anytime ".txt" raw doc is uploaded -> lambda is triggered -> chunking
 
 2.3 s3 -> bucket -> object -> procssed_docs -> has chunked files in that folder
 
+Lambda - 
+chunking - chunking, dividing files into smaller bits
+embeddings/ vector database cannot handle direct huge txt files, hence we chunk it. 
+raw docs -> lambda chunker -> proccessed files 
+
+create ECR - elastic container registry (chunker here) 
+ecr stores container
+container - image for lambda to pull, packaged file system + entry point (code + runtime) 
+this will build it locallty in docker stores in ECR, run in lambda
+
+install docker 
+
+create lambda code and dockerfiles
+lambda reads files - splits into chunks and sends docs to s3
+
+push image to ecr
+complie code into a container
+image and push it to ecr so lambda can run it. 
+
+s3 -> dataflow -> lambda files here 
+
+push image to ecr
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # step 3 - 
 
 allow Ec2 to read from txt from proccessed docs + faiss + pull image from docker. 
+
+3.1 - 
 
