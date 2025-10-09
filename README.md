@@ -100,7 +100,38 @@ this role - reads chunked files, save embeddings (FAISS), find files, cloudwatch
 - set up ECR
 - private repo -> lambda chunker image, ec2 embedder + faisaa, with AES - 256 - free and simple (both mutable, scan to push enabled and aes-256)
 
-- ssh into ec2 -> install docker and aws cli -> build image 
+- ssh into ec2 -> install docker and aws cli -> build image -> minilm generate embedding faiss - cpu to build faiss index - a script that downloads chunked texts -> computes embeddings -> builds faiss index, uploads to mebeddings.
+- open shell through ec2
+- install boto3,faiss, minlim
+
+- embedder.py - generate vector embeddings and use faiss to index them & back to embeddings in s3 (index.faiss and docstore.json)
+- this uses boto3, faiss & fastembed -> text embeddings
+
+- create dockerf file
+- to define reproducible & runtime
+- use python 3.9-slim & libgomp1 - to avoid faisaa runtime errors.
+
+- build docker image verify it
+
+- push iamge to ecr
+- more docker image of ec2 to ecr
+- log docker to ecr
+- tag image with ecr uri
+- push to ecr
+- verify ecr -> check repo-> should have images
+
+- create embeddings using sagemaker
+- code loads txt, calls pretrained embedding, generates embeddings
+
+- SM runs/ trains - docker image
+- from ecr
+- ???? ec2 - SM - embedder...
+
+- SM - train job = instance = ml.m4.xlarge
+- SM copies data from processed docs to data/ train
+- image - v fast runs embedder.py to ml/model..
+- SM uploads from ml/ model to embeddings as model.tar.gz
+  
 
 
 
@@ -118,16 +149,4 @@ this role - reads chunked files, save embeddings (FAISS), find files, cloudwatch
 
 
 
-
-
-
-
-
-
-
-# step 3 - 
-
-allow Ec2 to read from txt from proccessed docs + faiss + pull image from docker. 
-
-3.1 - 
 
