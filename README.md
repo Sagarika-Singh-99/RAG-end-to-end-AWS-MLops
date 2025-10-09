@@ -131,6 +131,9 @@ this role - reads chunked files, save embeddings (FAISS), find files, cloudwatch
 - SM copies data from processed docs to data/ train
 - image - v fast runs embedder.py to ml/model..
 - SM uploads from ml/ model to embeddings as model.tar.gz
+
+ # step 4 
+ 
   
 
 
